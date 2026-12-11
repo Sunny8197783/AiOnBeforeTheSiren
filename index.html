@@ -67,7 +67,6 @@ h2{font-size:52px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
 .split{display:grid;grid-template-columns:1120px 1fr;gap:48px;margin-top:44px;align-items:start}
 .frame{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;aspect-ratio:16/9}
 .frame video,.frame img{width:100%;height:100%;object-fit:cover;display:block}
-#v-git{transform:scale(1.3);transform-origin:0 0}
 #v-studio{transform:scale(1.07);transform-origin:50% 100%}
 .frame .tag{position:absolute;left:0;right:0;bottom:0;padding:12px 20px;font-size:21px;font-weight:600;color:#1a1204;background:var(--amber)}
 .stat{padding:22px 0;border-bottom:1px solid var(--line)}
@@ -269,6 +268,30 @@ h2{font-size:52px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
 .ending.fin-on .fin{opacity:1}
 .fin .loopline{font-size:24px;font-weight:600;color:var(--teal);letter-spacing:.04em;margin-bottom:44px}
 
+/* real git history as a timeline */
+.tline{list-style:none;display:flex;flex-direction:column;gap:9px}
+.tline li{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 20px}
+.tline li i{font-style:normal;font-size:20px;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
+.tline li b{font-size:25px;font-weight:700}
+.tline li span{font-size:20px;color:var(--sub);margin-left:12px}
+.tline li.fix{border-color:var(--amber)} .tline li.fix i{color:var(--amber)}
+.tsrc{font-size:18px;color:var(--mute);margin-top:10px}
+/* record cards: photo source label and chip kinds */
+.pile .pc .ph{position:absolute;left:12px;top:331px;font-size:16px;font-weight:600;color:#e8ecf4;background:rgba(8,12,24,.78);padding:4px 10px;border-radius:6px}
+.pile .pc .chip.film{background:#9cc7ff;color:#0b1a33}
+/* situation card (5장) */
+.unlockcard.sit{width:1180px;margin-left:-590px;text-align:left;padding:40px 52px 36px}
+.unlockcard.sit .tt{font-size:58px}
+.unlockcard.sit .sms{margin-top:18px;background:#f3f1ea;color:#1a1a1a;border-radius:12px;padding:16px 22px;font-size:25px;line-height:1.45;font-weight:600}
+.unlockcard.sit .sms b{color:#b45309}
+.unlockcard.sit .rumor{margin-top:12px;font-size:24px;color:var(--sub)}
+.unlockcard.sit .rumor s{color:var(--ink)}
+.unlockcard.sit .paths{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.unlockcard.sit .paths span{font-size:23px;font-weight:600;padding:9px 16px;border-radius:9px;border:1px solid var(--line);color:var(--mute)}
+.unlockcard.sit .paths span.go{border-color:var(--amber);background:var(--amber);color:#1a1204}
+.unlockcard.sit .so{margin-top:18px;font-size:30px;font-weight:700}
+.unlockcard.sit .tag{position:absolute;right:22px;top:18px;font-size:17px;font-weight:700;color:var(--mute)}
+
 /* presenter aids */
 #bar{position:absolute;left:0;bottom:0;height:4px;background:var(--amber);opacity:.7;transition:width .4s ease;z-index:20}
 #hud{position:absolute;right:22px;top:12px;font-size:17px;color:var(--mute);z-index:21;font-variant-numeric:tabular-nums;opacity:.75}
@@ -342,11 +365,23 @@ h2{font-size:52px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
 </section>
 
 <!-- 3 · 어떻게 만들었나 ① -->
-<section class="slide" data-name="어떻게 만들었나 ①" data-steps="3" data-hook="gitlog">
+<section class="slide" data-name="어떻게 만들었나 ①" data-steps="3">
   <div class="kicker"><b>02</b>어떻게 만들었나</div>
   <h2 style="margin-top:14px">AI가 만들고, 검사가 확인하고, <span class="amber">사람이 결정합니다.</span></h2>
   <div class="split">
-    <div class="frame"><video id="v-git" src="media/gitlog.mp4" muted playsinline preload="auto"></video></div>
+    <div>
+      <ol class="tline">
+        <li><i>11-17</i><div><b>유니티로 옮김</b><span>웹 원작을 유니티로 옮겨 이야기 전체와 동네를 새로 만들었습니다.</span></div></li>
+        <li><i>11-18</i><div><b>직접 해 보고 다듬기</b><span>모든 장을 플레이해 어색한 곳 57군데를 고쳤습니다.</span></div></li>
+        <li><i>11-21</i><div><b>심폐소생술과 화재</b><span>박자에 맞춰 누르는 심폐소생술, 살펴서 대피, 3D 소화기.</span></div></li>
+        <li><i>12-04</i><div><b>손으로 익히기</b><span>소화기 · 라디오 · 손전등 · 가스 밸브 · 분전반 · AED 작업대.</span></div></li>
+        <li class="fix"><i>12-07</i><div><b>버그 일제 점검</b><span>전체를 훑어 찾은 버그를 따로 확인한 뒤 64개를 고쳤습니다.</span></div></li>
+        <li><i>12-09</i><div><b>읽기 쉬운 화면</b><span>글자를 키우고, 심폐소생술 뒤에 실제 대피소를 세웠습니다.</span></div></li>
+        <li class="fix"><i>12-10</i><div><b>마지막 점검 8가지</b><span>예: 경보 중 대피하지 않던 관리소장, 잘리던 압력계 창.</span></div></li>
+        <li><i>12-10</i><div><b>본선판 확정</b><span>자동 테스트 2,088개 · 실패 0.</span></div></li>
+      </ol>
+      <div class="tsrc">이 저장소의 실제 커밋 기록을 쉬운 말로 옮겼습니다 · 2026-11-17 → 12-10</div>
+    </div>
     <div>
       <div class="stat" data-step="1"><div class="v tabnum">27 <small>/ 27 커밋</small></div><div class="k">모든 커밋을 Claude Code와 함께 작성<br>Unity MCP로 에디터까지 조작</div></div>
       <div class="stat" data-step="2"><div class="v tabnum">2,088<small>개 · 실패 0</small></div><div class="k">자동 테스트가 그 코드를 검사<br>게임 코드 374파일 · 약 10만 9천 줄</div></div>
@@ -397,42 +432,48 @@ h2{font-size:52px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
   <div class="kicker"><b>04</b>선택과 결말</div>
   <h2 style="margin-top:14px">결말은 열세 가지. 해 본 일이 기록되고, 그 기록이 결말을 고릅니다.</h2>
   <div class="egrid" id="egrid"></div>
-  <div class="cond" data-step="1">13번 「돌봄 순번표」: 재난 뒤, <span class="amber">이웃끼리 돌볼 차례를 적는 표</span>가 아파트 현관에 붙는 결말입니다.<br><span class="note" style="font-size:26px">게임 속 힌트 · "어르신과 아이, 쓰러진 이웃 곁을 지키고 가진 것을 나눴다면." &nbsp; 한 판의 기록을 따라가 보겠습니다.</span></div>
+  <div class="cond" data-step="1">2번 「국도의 끝」: 공습경보 12일 뒤, <span class="amber">버스를 기다리지 않고 걸어서 피난을 떠나는</span> 결말입니다.<br><span class="note" style="font-size:26px">게임 속 힌트 · "버스를 기다리지 않고 걸어서 떠났다면." &nbsp; 왜 걸어서 떠나게 됐는지, 한 판의 기록을 따라가 보겠습니다.</span></div>
 </section>
 
 <!-- 선택 더미: 실제 게임 화면 -->
 <section class="slide pile" data-name="기록이 쌓인다" data-hook="pile" id="pile">
-  <div class="kicker"><b>04</b>그 결말까지의 기록 · 실제 게임 화면</div>
-  <div class="unlockcard"><div class="s">결말 13 · 열림</div><div class="tt">돌봄 순번표</div><div class="h">이웃을 도운 기록이 쌓이고, 마을에 남았습니다.<small>이 판에는 급수 줄과 임시 거처에서 도운 기록도 더 있습니다.</small></div><div class="n">Space · 결말 보기</div></div>
+  <div class="kicker"><b>04</b>그 결말까지의 기록 · 실제 게임 화면과 게임 원문</div>
+  <div class="unlockcard sit"><div class="tag">게임 속 문자 원문</div>
+    <div class="s">5장 · 공습경보 12일 뒤 · 공식 대피</div><div class="tt">그날 오후</div>
+    <div class="sms">[안전안내문자] 연무동 주민 이동 지원. <b>오늘 14:00까지</b> 행정복지센터 앞 임시 집결지로 이동. 1인 1가방, 신분증 지참</div>
+    <div class="rumor">동네 단체방: <s>"지름길이 풀렸다"</s> · 라디오로 확인하면 사실이 아닙니다.</div>
+    <div class="paths"><span>버스 타기</span><span>남기</span><span>서연과 함께</span><span>돕기</span><span class="go">걸어서 떠나기 · 큰길 끝까지</span></div>
+    <div class="so">이 판은 버스를 기다리지 않고, <span class="amber">걸어서 통제선 밖으로</span> 나갔습니다.</div>
+    <div class="n">Space · 결말 보기</div></div>
 </section>
 
 <!-- 10 · 엔딩: 영상 → 게임의 엔딩 문서 → 맺음 -->
 <section class="slide ending" data-name="엔딩" data-hook="ending" data-steps="2">
-  <video id="v-end" src="media/ending2.mp4" muted playsinline preload="auto"></video>
+  <video id="v-end" src="media/ending_road.mp4" muted playsinline preload="auto"></video>
   <div class="mask">
-    <div class="fc" data-a="0.8" data-b="8.4">14일 뒤, 103동 현관. 이웃끼리 돌볼 차례를 적는 표가 붙습니다.</div>
-    <div class="fc" data-a="9" data-b="13.2">첫 줄 302호가 플레이어입니다. 계단에서 부축한 304호 어르신의 칸입니다.</div>
-    <div class="fc" data-a="13.5" data-b="21.5">미리 준비해 둔 덕분에, 이웃을 도울 손이 남았습니다.</div>
-    <span class="src"><b>결말 13 「돌봄 순번표」</b>준비한 저장으로 띄운 실제 엔딩 화면</span>
+    <div class="fc" data-a="0.6" data-b="3.4">D+12 오후. 14시 버스를 기다리지 않고, 걸어서 떠난 길입니다.</div>
+    <div class="fc" data-a="4.0" data-b="11.4">같은 길을 고른 사람들과 물을 나눠 마시며 걷습니다.</div>
+    <div class="fc" data-a="12.0" data-b="16.2">계단에서 부축한 304호 어르신이 안부를 전해 옵니다.</div>
+    <div class="fc" data-a="16.8" data-b="23.2">프롤로그에서 문자를 보냈던 그 김 기사님이 차를 세웁니다.</div>
+    <span class="src"><b>엔딩 2 「국도의 끝」</b>준비한 저장(엔딩 미리보기)으로 띄운 실제 엔딩 화면 · 일부 구간</span>
   </div>
   <div class="doc">
     <div class="top">엔딩 뒤에 게임이 보여 주는 문서<span>준비한 저장으로 띄운 실제 게임 화면</span></div>
     <div class="paper">
-      <img src="media/ending_doc.jpg" alt="">
-      <div class="hl line" data-t="600"  style="left:466px;top:378px;width:640px;height:40px"></div>
-      <div class="hl line" data-t="900"  style="left:466px;top:417px;width:968px;height:40px"></div>
-      <div class="hl"      data-t="2600" style="left:468px;top:652px;width:984px;height:100px"></div>
-      <div class="hl"      data-t="6200" style="left:724px;top:951px;width:162px;height:64px"></div>
-      <div class="hl"      data-t="6200" style="left:1388px;top:949px;width:196px;height:68px"></div>
-      <div class="hl"      data-t="7800" style="left:1200px;top:951px;width:182px;height:64px"></div>
+      <img src="media/ending_doc_road.jpg" alt="">
+      <div class="hl line" data-t="600"  style="left:466px;top:370px;width:866px;height:40px"></div>
+      <div class="hl"      data-t="1200" style="left:468px;top:526px;width:986px;height:46px"></div>
+      <div class="hl"      data-t="2800" style="left:468px;top:582px;width:986px;height:76px"></div>
+      <div class="hl"      data-t="6000" style="left:707px;top:953px;width:206px;height:60px"></div>
+      <div class="hl"      data-t="7600" style="left:1347px;top:951px;width:236px;height:66px"></div>
     </div>
     <div class="side">
-      <div class="note" data-t="600"><h4>앞 장 카드의 문장이 여기에</h4><p>계단에서 어르신을 도운 일, 대피소에서 교대한 일이 결말의 문장이 됐습니다.</p></div>
-      <div class="note" data-t="2600"><h4>이 결말로 이끈 선택</h4><p>어르신을 부축한 기록 옆에 공식 행동요령과 출처가 붙습니다.</p><q>"…무엇을 원하는지 잘 듣고, 요청이 있을 때 돕습니다."</q><cite>금천구 · 장애인 에티켓</cite></div>
-      <div class="note" data-t="6200"><h4>학습 리포트 · 사후 퀴즈</h4><p>소화기 순서, 계단 대피, 심폐소생술 등 일곱 개념을 시작 전과 끝난 뒤에 다른 문장으로 묻습니다.</p></div>
-      <div class="note" data-t="7800"><h4>처음부터 다시</h4><p>문서 아래쪽 「다른 길이 있었다면」에는 닿지 못한 결말의 힌트가 적힙니다.</p></div>
+      <div class="note" data-t="600"><h4>앞 장 카드의 문자가 여기에</h4><p>사흘 전 보낸 문자 한 통이, 2주 뒤 국도 위의 화물차가 됐습니다.</p></div>
+      <div class="note" data-t="2800"><h4>이 결말로 이끈 선택</h4><p>정전 때 라디오부터 켠 기록 옆에 공식 행동요령과 출처가 붙습니다.</p><q>"비상사태에는 TV·라디오의 민방위 방송을 계속 들으며 정부 안내에 따릅니다."</q><cite>국민안전24 · 비상사태 시 국민행동요령</cite></div>
+      <div class="note" data-t="6000"><h4>학습 리포트 · 사후 퀴즈</h4><p>계단 대피, 소화기 순서, 공식 정보 확인 등 일곱 개념을 시작 전과 끝난 뒤에 다른 문장으로 묻습니다.</p></div>
+      <div class="note" data-t="7600"><h4>다른 판이라면</h4><p>비상연락카드에 가족 번호를 적어 둔 판에서는 "종이 카드에 적어 둔 번호로 대구 부모님께 전화를 걸었다."가 더해집니다.</p></div>
     </div>
-    <div class="sum" data-t="9600">닿지 못한 결말은 힌트로 남습니다.<br><span class="amber">그래서 다시 고르게 만듭니다.</span></div>
+    <div class="sum" data-t="9400">같은 피난길도, 고른 일에 따라 다른 문장으로 끝납니다.<br><span class="amber">그래서 다시 고르게 만듭니다.</span></div>
   </div>
   <div class="fin">
     <div class="loopline">해 본다 · 바로 듣는다 · 결말로 돌려받는다 · 다시 고른다</div>
@@ -532,19 +573,18 @@ const FS = {
 
 /* 결말 13가지 (Endings.cs 의 제목 그대로) */
 const ENDINGS = ["남쪽에서 온 편지","국도의 끝","같은 속도로","두 번째 버스","지킨 사람","남은 손","불 꺼진 단지의 공동 부엌","다시 문을 연 가게","물길을 잇는 사람","확인된 것만 적는 사람","닫힌 문","짧고 정확한 한 줄","돌봄 순번표"];
-const TRUE_ENDING = 13;
+const TRUE_ENDING = 2;
 
-/* 그 결말까지의 기록: 실제 게임 화면 4장. 스페이스바 한 번에 한 장.
-   line 은 그 일이 게임에 남긴 문장(게임 원문). chip: "rec" 이웃을 도운 기록(Deeds.cs 의 돌봄 점수에 실제로 들어가는 일) / "stay" 마을에 남는 길(필수 조건). */
+/* 그 결말까지의 기록: 실제 게임 화면 3장. line 은 그 일이 엔딩 문서·영상에 남긴 게임 원문.
+   ph: 사진이 무엇을 찍은 것인지(선택 그 순간의 화면이 아닐 때 밝힌다). chip: "doc" 이 결말로 이끈 선택(문서 목록에 있음) / "film" 엔딩 영상에 돌아옴 */
 const PILE = [
-  { img: "elder",     c: "2장 · 경보가 울린 계단", x: "\"어르신, 부축해 드릴게요. 같이 천천히 내려가요.\"", line: "304호 칸에는 날마다 두 사람의 이름이 적혔다. 첫 줄은 302호였다.", chip: "rec" },
-  { img: "relay",     c: "2장 · 대피소", x: "가슴을 누르고, 지치기 전에 교대를 부탁합니다.", line: "…이웃이 행정복지센터 심폐소생술 교육 신청서를 두 장 들고 왔다.", chip: "rec" },
-  { img: "shout",     c: "3장 · 불이 난 밤", x: "\"불이야!\" 먼저 외쳐 이웃에게 알립니다.", line: "304호 어르신 · \"그 소리 듣고 바로 나왔지.\"", chip: "rec" },
-  { img: "volunteer", c: "남는 길 · 2주 뒤(D+14)", x: "떠나지 않고 자원봉사 명단에 이름을 적었습니다.", line: "급수 줄을 정리하고, 거동이 불편한 집에 물을 날랐다.", chip: "stay" },
+  { img: "road_driver", c: "프롤로그 · D-3 · 물류센터", x: "출차하지 못한 김 기사님께 \"무슨 일 있으면 연락 주세요\" 문자를 보냅니다.", line: "국도에서 낯익은 화물차가 섰다. 문자를 받았던 김 기사님이었다.", chip: "doc", ph: "사진: 오프닝 영상 · 선택 화면 아님" },
+  { img: "road_radio",  c: "2장 · D-day · 정전된 밤", x: "불이 나가자, 휴대폰보다 먼저 라디오를 켜 안내를 듣습니다.", line: "정전이 되자 먼저 라디오를 켜 안내를 들었다.", chip: "doc", ph: "사진: 1장 라디오 연습 화면" },
+  { img: "elder",       c: "2장 · 경보가 울린 계단", x: "\"어르신, 부축해 드릴게요. 같이 천천히 내려가요.\"", line: "\"그날 정말 고마웠어요. 끼니 거르지 말아요.\" (304호 어르신)", chip: "film" },
 ];
 
 /* 엔딩 음악: 영상이 시작될 때 이 초부터 튼다 (곡 길이 약 108초, 끝이 맺음 카드 위에 오도록) */
-const BGM = { src: "media/bgm_left_hands.ogg", from: 62, volume: 0.9 };   // 영상 26초 + 문서 약 12초 + 맺음
+const BGM = { src: "media/bgm_walk.ogg", from: 62, volume: 0.9 };   // 국도의 끝 곡(108초). 영상 30초 + 문서 약 11초 + 맺음
 
 /* 질의응답 */
 const QA = [
@@ -567,7 +607,7 @@ const QA = [
     "팩을 읽는 장치와 테스트 35개는 게임에 남아 있고 통과합니다. 출품 빌드에 실린 팩은 0개, 결말은 13개입니다." ]},
   { q:"영상은 사람이 플레이한 건가요?", a:[
     "모두 최종 빌드를 녹화한 화면입니다. 입력은 <b>촬영 레시피</b>가 키 입력으로 재생했고, 게임은 사람 입력과 똑같이 받습니다.",
-    "엔딩 영상과 문서는 13번 결말의 조건을 채워 둔 <b>준비한 저장</b>으로 띄운 화면입니다.",
+    "엔딩 영상과 문서는 게임의 <b>엔딩 미리보기 저장</b>으로 띄운 2번 결말 화면입니다. 기록 카드의 사진 중 두 장은 선택 화면이 아니라서 사진 아래에 무엇인지 적었습니다.",
     "소화기 등의 레시피는 저장소에 있고, 라디오와 엔딩용 레시피는 이 노트북의 작업 폴더에 있습니다. 출품 빌드로 직접 해 보셔도 됩니다." ]},
   { q:"학습 효과의 근거는요?", a:[
     "사람 대상 효과 데이터는 <b>아직 없습니다.</b> 수치는 지어내지 않습니다.",
@@ -575,9 +615,9 @@ const QA = [
   { q:"멘토링은 어떻게 반영했나요?", a:[
     "2차 멘토링의 <b>원소스 멀티유즈</b> 조언으로, 원래 계획에 없던 시나리오 스튜디오를 만들어 공개했습니다.",
     "한 시나리오를 수업 지도안, 카드뉴스 등 7가지 포맷으로 펼칩니다." ]},
-  { q:"13번 결말은 어떻게 열리나요? 학습 리포트의 숫자는요?", a:[
-    "조건은 셋입니다. 마지막 날 <b>마을에 남는 길</b>을 고르고, 이웃을 도운 기록(게임 안의 돌봄 점수)이 <b>16 이상</b> 쌓이고, 대피소 돌봄 같은 문을 여는 행동을 하나 이상 한 판입니다.",
-    "화면의 카드 네 장만으로 열리지는 않습니다. 급수 줄과 임시 거처에서 도운 기록이 더 있습니다.",
+  { q:"2번 결말은 어떻게 열리나요? 학습 리포트의 숫자는요?", a:[
+    "5장 마지막 날, 버스를 타러 집결지에 가지 않고 <b>큰길 끝 통제선 밖으로 걸어 나가면</b> 열립니다. 대화창 선택이 아니라 걸어간 방향으로 정해집니다.",
+    "프롤로그에서 기사님께 문자를 보냈는지, 비상연락카드에 가족 번호를 적었는지에 따라 같은 결말의 장면과 문장이 바뀝니다.",
     "학습 리포트의 %는 생존 확률이나 학습 효과가 아니라, <b>그 판에 기록된 행동 중 행동요령과 같았던 비율</b>입니다." ]},
   { q:"학교에서 써도 되나요?", a:[
     "적, 폭력, 부상 장면이 없습니다. 동네, 인물, 재난문자는 모두 가상입니다.",
@@ -600,11 +640,11 @@ for (const sec of $$(".vs")) {
 }
 $("#egrid").innerHTML = ENDINGS.map((t, i) => `<div class="e${i + 1 === TRUE_ENDING ? " true" : ""}"><div class="no tabnum">${String(i + 1).padStart(2, "0")}</div><div class="tt">${t}</div></div>`).join("");
 { // 기록 카드 4장: 2×2 자리에 엇갈린 순서로 놓는다
-  const slots = [[276, 58], [988, 566], [996, 64], [268, 572]], rot = [-1.6, 1.3, 1.8, -1.2];
+  const slots = [[230, 56], [1030, 62], [630, 590]], rot = [-1.6, 1.8, -1.0];
   const pile = $("#pile");
   PILE.forEach((c, i) => { const el = document.createElement("div"); el.className = "pc"; el.dataset.i = i + 1; el.dataset.rot = rot[i];
     el.style.left = slots[i][0] + "px"; el.style.top = slots[i][1] + "px"; el.style.zIndex = 10 + i;
-    el.innerHTML = `<img src="media/choices/${c.img}.jpg" alt=""><div class="chip${c.chip === "stay" ? " stay" : ""}">${c.chip === "stay" ? "마을에 남음 · 필수 조건" : "이웃을 도운 기록"}</div><div class="t"><i>${c.c}</i><span>${c.x}</span><u><b>게임에 남은 문장</b>${c.line}</u></div>`;
+    el.innerHTML = `<img src="media/choices/${c.img}.jpg" alt=""><div class="chip${c.chip === "film" ? " film" : ""}">${c.chip === "film" ? "엔딩 영상에 돌아옴" : "이 결말로 이끈 선택"}</div>${c.ph ? `<div class="ph">${c.ph}</div>` : ""}<div class="t"><i>${c.c}</i><span>${c.x}</span><u><b>결말에 남은 문장</b>${c.line}</u></div>`;
     pile.insertBefore(el, $(".unlockcard", pile)); });
   pile.dataset.steps = PILE.length + 1;
 }
@@ -641,7 +681,6 @@ function fadeTo(a, target, ms, then){ clearInterval(bgmFade); const from = a.vol
   bgmFade = setInterval(() => { k++; a.volume = Math.max(0, Math.min(1, from + (target - from) * k / n)); if (k >= n) { clearInterval(bgmFade); then && then(); } }, 50); }
 
 const hooks = {
-  gitlog: { step(s, dir){ const v = $("#v-git"); if (s === 1 && dir > 0) playSeg(v, 0, v.duration || 10.4); if (s === 0) { stopSeg(v); v.currentTime = 0; } }, leave(){ stopSeg($("#v-git")); } },
   intro: { enter(){ const v = $("#v-intro"); v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); }, leave(){ $("#v-intro").pause(); } },
   vs: {
     step(s, dir, sec){ const d = VS[sec.dataset.vs], v = $("video", sec), cap = $(".cap", sec);
