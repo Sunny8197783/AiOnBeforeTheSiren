@@ -291,6 +291,35 @@ h2{font-size:52px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
 .unlockcard.sit .paths span.go{border-color:var(--amber);background:var(--amber);color:#1a1204}
 .unlockcard.sit .so{margin-top:18px;font-size:30px;font-weight:700}
 .unlockcard.sit .tag{position:absolute;right:22px;top:18px;font-size:17px;font-weight:700;color:var(--mute)}
+/* ---- 한 판을 처음부터: 장면이 한 장씩 앞 장면을 덮는다 ---- */
+.story{padding:0;background:#05070d}
+.story .rail{position:absolute;left:192px;right:192px;top:30px;height:38px;display:flex;gap:6px;z-index:70}
+.story .rail div{flex:1;border-radius:7px;background:rgba(255,255,255,.06);color:var(--mute);font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:background .5s,color .5s}
+.story .rail div.past{background:rgba(51,201,177,.16);color:#9fe3d6}
+.story .rail div.now{background:var(--amber);color:#1a1204}
+.story .sc{position:absolute;left:192px;top:80px;width:1536px;height:864px;border-radius:12px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.75);background:#000;
+  transform:translateX(110%) rotate(2deg);opacity:0;transition:transform .75s cubic-bezier(.2,.85,.25,1),opacity .4s ease,filter .75s ease}
+.story .sc img{display:block;width:100%;height:100%;object-fit:cover}
+.story .sc.on{transform:none;opacity:1}
+.story .sc.under{filter:brightness(.38) saturate(.6)}
+.story .sc .ph{position:absolute;right:14px;top:14px;font-size:17px;font-weight:600;color:#e8ecf4;background:rgba(8,12,24,.8);padding:5px 11px;border-radius:7px}
+.story .sc .fx{position:absolute;border:4px solid var(--amber);border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.28),0 0 40px rgba(245,177,61,.6);opacity:0;transition:opacity .5s ease .7s}
+.story .sc.top .fx{opacity:1}
+.story .band{position:absolute;left:192px;right:192px;top:956px;height:116px;z-index:70;display:flex;gap:28px;align-items:flex-start}
+.story .band .when{flex:none;width:250px;font-size:24px;font-weight:700;color:var(--amber);line-height:1.3;padding-top:4px}
+.story .band .when small{display:block;font-size:20px;color:var(--sub);font-weight:600;margin-top:2px}
+.story .band .txt{flex:1}
+.story .band .did{font-size:36px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.story .band .back{margin-top:8px;font-size:24px;line-height:1.35;color:#9fe3d6;font-weight:600}
+.story .band .back b{display:inline-block;font-size:19px;font-weight:700;padding:3px 10px;border-radius:6px;background:var(--teal);color:#06231f;margin-right:10px;vertical-align:2px}
+.story .band .back:empty{display:none}
+.story .band > *{transition:opacity .35s ease}
+.story .band.swap > *{opacity:0}
+.story .open{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:60;transition:opacity .5s ease}
+.story .open .k{font-size:28px;font-weight:700;color:var(--amber);letter-spacing:.06em}
+.story .open .h{font-size:76px;font-weight:700;margin-top:14px;letter-spacing:-.02em}
+.story .open .s{font-size:30px;color:var(--sub);margin-top:22px;line-height:1.5}
+.story.go .open{opacity:0}
 
 /* pains */
 .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
@@ -435,15 +464,11 @@ h2{font-size:52px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
 
 
 <!-- 선택 더미: 실제 게임 화면 -->
-<section class="slide pile" data-name="기록이 쌓인다" data-hook="pile" id="pile">
-  <div class="kicker"><b>04</b>엔딩 2 「국도의 끝」까지의 기록 · 실제 게임 화면과 게임 원문</div>
-  <div class="unlockcard sit"><div class="tag">게임 속 문자 원문</div>
-    <div class="s">5장 · 공습경보 12일 뒤 · 공식 대피</div><div class="tt">그날 오후</div>
-    <div class="sms">[안전안내문자] 연무동 주민 이동 지원. <b>오늘 14:00까지</b> 행정복지센터 앞 임시 집결지로 이동. 1인 1가방, 신분증 지참</div>
-    <div class="rumor">동네 단체방: <s>"지름길이 풀렸다"</s> · 라디오로 확인하면 사실이 아닙니다.</div>
-    <div class="paths"><span>버스 타기</span><span>남기</span><span>서연과 함께</span><span>돕기</span><span class="go">걸어서 떠나기 · 큰길 끝까지</span></div>
-    <div class="so">이 판은 버스를 기다리지 않고, <span class="amber">걸어서 통제선 밖으로</span> 나갔습니다.</div>
-    <div class="n">Space · 결말 보기</div></div>
+<section class="slide story" data-name="한 판을 처음부터" data-hook="story" id="story">
+  <div class="rail"></div>
+  <div class="open"><div class="k">04 · 실제 게임 화면</div><div class="h">엔딩 2 「국도의 끝」까지, 한 판을 처음부터</div>
+    <div class="s">프롤로그부터 5장까지, 이 판의 플레이어가 한 일을 차례로 봅니다.<br><span class="teal">초록 줄</span>은 그 일이 엔딩에서 어떻게 돌아오는지입니다.</div></div>
+  <div class="band swap"><div class="when"></div><div class="txt"><div class="did"></div><div class="back"></div></div></div>
 </section>
 
 <!-- 10 · 엔딩: 영상 → 게임의 엔딩 문서 → 맺음 -->
@@ -631,6 +656,41 @@ const PILE = [
   { img: "elder",       c: "2장 · 경보가 울린 계단", x: "\"어르신, 부축해 드릴게요. 같이 천천히 내려가요.\"", line: "\"그날 정말 고마웠어요. 끼니 거르지 말아요.\" (304호 어르신)", chip: "film" },
 ];
 
+/* 한 판을 처음부터 (엔딩 2 「국도의 끝」). 장면마다 실제 게임 화면 한 장.
+   ch: 위 줄의 칸, when/clock: 게임이 보여 주는 장·시각, did: 이 판의 플레이어가 한 일,
+   back: 그 일이 엔딩에서 돌아오는 게임 원문(src: 엔딩 문서 / 엔딩 영상), ph: 그 순간의 화면이 아닐 때 무엇을 찍은 것인지,
+   fx: 강조 상자 [x, y, w, h] (1920×1080 원본 화면 기준 픽셀) */
+const STORY_RAIL = ["프롤로그", "1장", "2장", "3장", "4장", "5장", "엔딩"];
+const STORY = [
+  { img: "01_driver_text", ch: "프롤로그", when: "프롤로그", clock: "D-3 17:30 · 물류센터", fx: [570, 708, 780, 148],
+    did: "출차하지 못한 김 기사님께 \"무슨 일 있으면 연락 주세요\" 문자를 보냅니다.",
+    back: ["엔딩 문서", "국도에서 낯익은 화물차가 섰다. 문자를 받았던 김 기사님이었다."] },
+  { img: "02_plan_board", ch: "1장", when: "1장 · 준비", clock: "D-2 저녁 · 계획표", fx: [1257, 375, 564, 240],
+    did: "경보 이틀 전, 계획표에서 '집 안 대비'를 골라 물을 받아 두고 비상식량을 확인합니다.", back: null },
+  { img: "03_blackout_radio", ch: "2장", when: "2장", clock: "D-day 저녁 · 정전", fx: [1050, 176, 770, 150],
+    did: "불이 나가자, 휴대폰보다 먼저 라디오를 켜 정전 안내를 듣습니다.",
+    back: ["엔딩 문서", "정전이 되자 먼저 라디오를 켜 안내를 들었다. (국민안전24 행동요령과 함께)"] },
+  { img: "04_airraid_alert", ch: "2장", when: "2장", clock: "D-day 20:05 · 공습경보", fx: [740, 356, 440, 404],
+    did: "공습경보 위급재난문자. 지하시설이나 건물 안으로 대피해야 합니다.", back: null },
+  { img: "05_elder_stairs", ch: "2장", when: "2장", clock: "D-day · 경보 속 3층 복도", fx: [680, 640, 560, 62],
+    did: "계단이 캄캄해 혼자 못 내려가는 304호 어르신을 부축해 함께 내려갑니다.",
+    back: ["엔딩 영상", "어르신이 \"그날 정말 고마웠어요\" 하고 안부를 전해 온다."] },
+  { img: "06_manager_window", ch: "2장", when: "2장", clock: "D-day · 1층 관리사무소", fx: [424, 840, 1076, 190],
+    did: "대피하는 길에 관리사무소 창구에 들러, 박 소장에게 대피 길과 연락 방법을 확인합니다.",
+    back: ["엔딩 문서", "대피하는 길에 관리사무소 창구에 들러 연락 방법을 정했다."] },
+  { img: "07_corridor_fire", ch: "3장", when: "3장", clock: "D+2 21:40 · 복도 화재", fx: [450, 700, 960, 100],
+    did: "이틀 뒤 밤, 복도에 불이 납니다. 그 어르신이 먼저 문을 두드려 알려 줍니다.",
+    back: ["엔딩의 회상 카드", "계단을 함께 내려간 어르신 → 먼저 문을 두드려, 불이 작을 때 알았다."] },
+  { img: "08_yoon_text", ch: "4장", when: "4장", clock: "D+6 · 윤 팀장의 문자", fx: [1032, 424, 366, 58],
+    did: "구호물자 분류를 도와 달라는 윤 팀장의 문자에 \"가능한 날 나가겠습니다\"라고 답합니다.",
+    back: ["엔딩 문서", "구호물자 분류를 도와 달라는 윤 팀장의 문자에 가능한 날 나가겠다고 답했다."] },
+  { img: "09_evac_walk_choice", ch: "5장", when: "5장", clock: "D+12 · 공식 대피", fx: [24, 486, 310, 30],
+    did: "공식 대피 날. 이 판은 버스를 기다리지 않고, 큰길 끝까지 걸어서 떠납니다.",
+    back: ["엔딩 문서", "버스를 기다리지 않고 걸어서 도시를 빠져나왔다."] },
+];
+/* 엔딩 뒤 게임 문서 단계를 보일지. false 면 엔딩 영상 → 맺음 (한 판 장면이 그 역할을 한다) */
+const ENDING_DOC = false;
+
 /* 엔딩 음악: 영상이 시작될 때 이 초부터 튼다 (곡 길이 약 108초, 끝이 맺음 카드 위에 오도록) */
 const BGM = { src: "media/bgm_walk.ogg", from: 62, volume: 0.9 };   // 국도의 끝 곡(108초). 영상 30초 + 문서 약 11초 + 맺음
 
@@ -700,7 +760,17 @@ for (const sec of $$(".vs")) {
     <div class="rail">${d.steps.map((s, i) => `<div class="chip${s.real ? " real" : ""}"><div class="i">${d.chip || (s.real ? "실전" : "연습")} ${i + 1}</div><div class="t">${s.t}</div></div>`).join("")}</div>`;
 }
 if ($("#egrid")) $("#egrid").innerHTML = ENDINGS.map((t, i) => `<div class="e${i + 1 === TRUE_ENDING ? " true" : ""}"><div class="no tabnum">${String(i + 1).padStart(2, "0")}</div><div class="tt">${t}</div></div>`).join("");
-{ // 기록 카드 4장: 2×2 자리에 엇갈린 순서로 놓는다
+if ($("#story")) { // 한 판을 처음부터
+  const sec = $("#story"), k = 1536 / 1920;
+  $(".rail", sec).innerHTML = STORY_RAIL.map(c => `<div data-ch="${c}">${c}</div>`).join("");
+  STORY.forEach((c, i) => { const el = document.createElement("div"); el.className = "sc"; el.dataset.i = i + 1; el.style.zIndex = 10 + i;
+    el.innerHTML = `<img src="media/story/${c.img}.jpg" alt="" loading="eager">${c.ph ? `<div class="ph">${c.ph}</div>` : ""}`
+      + (c.fx ? `<div class="fx" style="left:${c.fx[0] * k}px;top:${c.fx[1] * k}px;width:${c.fx[2] * k}px;height:${c.fx[3] * k}px"></div>` : "");
+    sec.insertBefore(el, $(".band", sec)); });
+  sec.dataset.steps = STORY.length;
+}
+if (!ENDING_DOC) $(".slide.ending").dataset.steps = 1;
+if ($("#pile")) { // 기록 카드 4장: 2×2 자리에 엇갈린 순서로 놓는다
   const slots = [[230, 56], [1030, 62], [630, 590]], rot = [-1.6, 1.8, -1.0];
   const pile = $("#pile");
   PILE.forEach((c, i) => { const el = document.createElement("div"); el.className = "pc"; el.dataset.i = i + 1; el.dataset.rot = rot[i];
@@ -760,6 +830,22 @@ const hooks = {
         el.style.transform = on ? `rotate(${el.dataset.rot}deg)` : ""; });
       $("#pile").classList.toggle("unlock", open); },
   },
+  story: {
+    step(s, dir, sec){ const band = $(".band", sec);
+      sec.classList.toggle("go", s >= 1);
+      $$(".sc", sec).forEach(el => { const i = +el.dataset.i, d = Math.min(4, s - i); el.classList.toggle("on", i <= s); el.classList.toggle("top", i === s); el.classList.toggle("under", i < s);
+        el.style.transform = i < s ? `translate(${-d * 16}px, ${-d * 7}px) scale(${1 - d * 0.015})` : ""; });   // 덮인 장면은 뒤로 조금씩 밀려 쌓인다
+      const c = STORY[s - 1], at = c ? STORY_RAIL.indexOf(c.ch) : -1;
+      $$(".rail div", sec).forEach((d, i) => { d.classList.toggle("now", i === at); d.classList.toggle("past", at >= 0 && i < at); });
+      clearTimeout(sec._t); band.classList.add("swap");
+      if (!c) return;
+      sec._t = setTimeout(() => {
+        $(".when", band).innerHTML = `${c.when}<small>${c.clock}</small>`;
+        $(".did", band).textContent = c.did;
+        $(".back", band).innerHTML = c.back ? `<b>${c.back[0]}에서</b>${c.back[1]}` : "";
+        band.classList.remove("swap"); }, dir > 0 ? 380 : 0); },
+    leave(sec){ clearTimeout(sec._t); },
+  },
   fs: {
     step(s, dir, sec){ const d = FS[sec.dataset.fs], idx = Math.max(1, s), st = d.steps[idx - 1]; cancelAnimationFrame(sec._raf);
       $$("video", sec).forEach(v => { const on = +v.dataset.i === idx; v.classList.toggle("on", on); if (!on) v.pause(); });
@@ -790,14 +876,14 @@ const hooks = {
       try { bgm.currentTime = BGM.from; } catch (e) {}
       bgm.volume = 0; const p = bgm.play(); if (p) p.catch(() => {}); fadeTo(bgm, muted ? 0 : BGM.volume, 2500); },
     step(s, dir, sec){ const v = $("#v-end"); const keep = s === 0 && dir > 0; if (!keep) this.clear();
-      sec.classList.toggle("doc-on", s >= 1); sec.classList.toggle("fin-on", s === 2);
+      sec.classList.toggle("doc-on", ENDING_DOC && s >= 1); sec.classList.toggle("fin-on", s === (ENDING_DOC ? 2 : 1));
       if (s === 0) { if (dir < 0) { sec.classList.add("play"); if (v.paused && !v.ended) { const p = v.play(); if (p) p.catch(() => {}); } if (bgm && !bgm.paused) fadeTo(bgm, muted ? 0 : BGM.volume, 900); } return; }
       $$(".fc", sec).forEach(e => e.classList.remove("on"));
       this.timers.push(setTimeout(() => v.pause(), 1300));
       const marks = $$(".doc [data-t]", sec);
       if (s === 1 && dir > 0) { marks.forEach(e => { e.classList.remove("on"); this.timers.push(setTimeout(() => e.classList.add("on"), +e.dataset.t)); }); }
       else marks.forEach(e => e.classList.add("on"));
-      if (bgm && !bgm.paused) fadeTo(bgm, muted ? 0 : (s === 1 ? BGM.volume * 0.4 : BGM.volume), 900); },   // 문서 설명 동안은 음악을 낮춘다
+      if (bgm && !bgm.paused) fadeTo(bgm, muted ? 0 : (ENDING_DOC && s === 1 ? BGM.volume * 0.4 : BGM.volume), 900); },   // 문서 설명 동안은 음악을 낮춘다
     leave(sec){ const v = $("#v-end"); this.clear(); holdUntil = 0; v.pause(); v.onended = null; v.ontimeupdate = null; sec.classList.remove("play"); if (bgm) fadeTo(bgm, 0, 800, () => bgm.pause()); },
   },
 };
